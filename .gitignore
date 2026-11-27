@@ -1,0 +1,4 @@
+# TavernPay repo — no secrets live here. Keys are kept outside this repo.
+*.secret
+*.key
+.gnokey-secret
