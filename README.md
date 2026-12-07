@@ -4,7 +4,8 @@
 
 **Demo video:** https://www.youtube.com/watch?v=6qGW1mdgDoI
 **DoraHacks submission:** https://dorahacks.io/build/52122
-**Live realm (Onyx testnet):** `gno.land/r/g1h2fd0ykqkfgh6heggn6uh0r9qnxz9ujpka5fce/tavernpay`
+**Live realm dashboard (gnoweb — see the mandates that already paid out):** https://onyx.testnets.gno.land/r/g1h2fd0ykqkfgh6heggn6uh0r9qnxz9ujpka5fce/tavernpay
+**Realm path:** `gno.land/r/g1h2fd0ykqkfgh6heggn6uh0r9qnxz9ujpka5fce/tavernpay`
 
 Built for the **Gnome Tavern Hackathon** (DoraHacks, Gno.land).
 
@@ -18,6 +19,13 @@ The full mandate lifecycle already ran on the live realm (27 Nov 2026, chain `on
 - **Payment #2 executed:** mandate complete (2/2 paid, escrow 0) — tx `b2c29a31253cdf31962a65e9694b38a1ef12cd87ce14a5a39541ea6c7ce156a7`, height 1448686.
 - Every balance reconciled exactly (start 280,678,400 → end 271,453,100 ugnot; the difference is testnet fees, all escrow returned via the two payments).
 - **Tests: `gno test` 6/6 pass** (create, bad inputs, full payment flow, cancel, list, render); `gno fmt` and `gno lint` clean.
+
+A second full lifecycle ran on the same live realm on 8 Dec 2026 (mandate #2):
+
+- **Mandate #2 created:** 1 GNOT × 2 payments, every 10 blocks, escrow 2,000,000 ugnot — tx `e9fe1f8d86658632d76bbfeb3ca7545359aeafd7d6684ee2a04c4587b1ced184`, height 1697356 (gas used 2,786,725; escrow transfer deployer → realm `g1n8673ljwfwt7cqzj0y08xu8l6y66wjl8wf97sm`).
+- **Payment #1 executed:** 1,000,000 ugnot realm → payee — tx `80c14d48fff38c14e5b5ae28508ffe160a7f79ae1ab0cebda019ee8abb1f0cec`, height 1697388 (gas used 2,767,954).
+- **Payment #2 executed:** mandate complete (2/2 paid, escrow 0, realm balance 0) — tx `8eee183a268249f43779489827404edabf2b69d559b4806376e488110675869a`, height 1697394 (gas used 2,433,526).
+- Reconciled exactly again: deployer 271,453,100 → 261,461,200 ugnot; total fees 9,991,900 ugnot (gas + storage), all escrow returned via the two payments. Both completed mandates are visible on the live dashboard linked above.
 
 ## How it works
 
@@ -107,3 +115,12 @@ Stdlib APIs used were verified by reading the gno source tree:
 `Coins.AmountOf`, `runtime.ChainHeight`, `runtime.AssertOriginCall`,
 `unsafe.OriginSend`, `cur.Previous().IsUserCall()/Address()`,
 `address.String()`.
+
+## Roadmap
+
+- GRC20 token mandates (pay in any token, not only ugnot).
+- Keeper fee: a small slice of each installment to whoever executes it,
+  so execution is incentive-aligned instead of altruistic.
+- Mandate templates for agent-to-agent subscriptions — capped, expiring
+  spending mandates an agent can execute against without holding keys
+  to the full budget.
